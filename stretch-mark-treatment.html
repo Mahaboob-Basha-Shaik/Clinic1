@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelle Skin & Hair Clinics - Stretch Marks Treatment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #8A4F80;
+            --secondary-color: #F0EAF0;
+            --dark-color: #333;
+            --light-color: #fff;
+            --text-color: #555;
+            --border-color: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background-color: var(--light-color);
+        }
+
+        .top-bar {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 8px 0;
+            font-size: 0.9em;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info span {
+            margin-right: 20px;
+        }
+
+        .contact-info i {
+            margin-right: 5px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            text-transform: lowercase;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            position: relative;
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links .fa-chevron-down {
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--light-color);
+            list-style: none;
+            padding: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+
+        /* --- Main Content --- */
+        .content-section {
+            padding: 60px 20px;
+        }
+
+        .content-section.container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5em;
+            color: var(--dark-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-section p {
+            margin-bottom: 20px;
+        }
+
+        .two-column-layout {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .two-column-layout .column {
+            flex: 1;
+        }
+
+        .two-column-layout img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .benefits-list .fa-circle-check {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        /* --- Form Section --- */
+        .form-section {
+            background-color: var(--secondary-color);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .form-section h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .form-section p {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        form {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+        }
+
+        .btn-form {
+            align-self: center;
+            border: none;
+            cursor: pointer;
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 5px;
+        }
+
+        /* --- FAQ Section --- */
+        .faq-section {
+            padding: 60px 20px;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .faq-question .icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            /* Adjust as needed */
+            padding: 0 20px 20px 20px;
+        }
+
+        .faq-item.active .faq-question .icon {
+            transform: rotate(45deg);
+        }
+
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-color);
+            color: #ccc;
+            padding-top: 60px;
+        }
+
+        .footer-layout {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+        }
+
+        .footer-col h4 {
+            color: var(--light-color);
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .footer-col p {
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .footer-col .logo {
+            color: var(--light-color);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-col i {
+            margin-right: 10px;
+        }
+
+        .bottom-footer {
+            background-color: #222;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        .bottom-footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icons a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 1.2em;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .two-column-layout {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fa-regular fa-clock"></i> Mon-Sun: 11:00AM - 7:00PM</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Hi-Tech City</span>
+                </div>
+                <a href="#appointment-form" class="btn btn-primary">Book An Appointment</a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <a href="#" class="logo">pelle</a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="content-section container">
+            <div class="two-column-layout">
+                <div class="column">
+                    <h2>VISIBLY REDUCE STRETCH MARKS WITH MNRF TREATMENT</h2>
+                    <p>Stretch marks also known as striae, are white or pink coloured linear streaks, stripes, or lines
+                        that develop on the skin when it gets stretched beyond its normal elasticity, causing the
+                        supportive collagen and elastin beneath to rupture. The consequent healing process results in
+                        the appearance of stretch marks.</p>
+                    <p>Stretch marks can form on the skin due to various reasons like pregnancy, weight gain, adolescent
+                        growth spurts or even genetics. Stretch marks can happen irrespective of gender and can appear
+                        on the skin of both adolescents as well as older adults.</p>
+                </div>
+                <div class="column">
+                    <img src="about-img-1-1.jpg" alt="Stretch marks on a stomach">
+                </div>
+            </div>
+
+            <h3>Micro Needling Radio Frequency (MNRF)</h3>
+            <p>Micro-needling has traditionally been used as a minimally invasive treatment to rejuvenate the skin.
+                Thanks to recent scientific developments, the use of Radio Frequency energy has now added a new
+                dimension to the efficacy and efficiency of this procedure. The FDA-approved technology delivers RF
+                energy through tiny needles deep into the dermis, which serves to stimulate and create new collagen and
+                elastin.</p>
+
+            <h3>Derma Roller Treatment</h3>
+            <p>The Derma Roller Therapy procedure offered by PELLE is an advanced micro-medical skin-needling that is
+                considered as the best stretch marks treatment in Hyderabad. This treatment stimulates the skin to
+                regenerate the underlying tissues and repair itself naturally and safely creating a clearer, smoother
+                and healthier looking skin.</p>
+
+            <div class="two-column-layout">
+                <div class="column">
+                    <img src="prp.jpg" alt="Close up of stretch marks on skin">
+                </div>
+                <div class="column benefits-list">
+                    <h3>Pelle Services</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> MNRF (Micro Needling Radio Frequency) Treatment
+                        </li>
+                        <li><i class="fa-solid fa-circle-check"></i> Derma Roller Therapy</li>
+                    </ul>
+                    <h3>Benefits of MNRF Treatment</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> Totally safe and effective</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Practically no side-effects or allergies</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Strengthens skin's support system</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Tightens skin and improves skin texture</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="appointment-form" class="form-section">
+            <div class="container">
+                <h2>Book Your Appointment Today</h2>
+                <p>One of our experts will get back to you soon and answer any questions you may have.</p>
+                <form action="#">
+                    <div class="form-row">
+                        <input type="text" placeholder="Full Name">
+                        <input type="email" placeholder="Email Address">
+                        <input type="tel" placeholder="Phone Number">
+                    </div>
+                    <div class="form-row">
+                        <select>
+                            <option disabled selected>Select Service</option>
+                            <option>Stretch Mark Treatment</option>
+                            <option>Wart/Skin Tag Removal</option>
+                            <option>Acne Treatment</option>
+                            <option>Hair Transplantation</option>
+                        </select>
+                        <input type="text" placeholder="mm/dd/yyyy" onfocus="(this.type='date')">
+                    </div>
+                    <textarea placeholder="Message" rows="5"></textarea>
+                    <button type="submit" class="btn btn-form">Make Appointment <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <section class="faq-section container">
+            <h2>FAQ's</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>1. What are the side effects of stretch marks removal treatment?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Microneedling and dermaroller therapy are two of the most widely practised treatments for
+                            stretch mark removal. Like all cosmetic procedures, there might be minor side effects like
+                            tingling and skin irritation immediately following the procedure.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>2. Does it hurt to get stretch marks removed?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The procedures are generally well-tolerated. A topical numbing cream is often applied before
+                            treatment to minimize any discomfort.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>3. Can you get stretch marks removed?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, treatments like MNRF and Dermaroller can significantly reduce the appearance of stretch
+                            marks, making them much less noticeable.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>4. What is the best thing to remove stretch marks?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The "best" treatment depends on the individual's skin type and the severity of the stretch
+                            marks. A consultation with a dermatologist is recommended to determine the most effective
+                            plan.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>5. How do I permanently get rid of stretch marks?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While treatments can make stretch marks fade significantly to the point of being nearly
+                            invisible, completely permanent removal is challenging. Results are long-lasting but
+                            maintenance may be required.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>6. How many sessions does it take to remove stretch marks?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The number of sessions depends on how deep-seated, old and visible your stretch marks are.
+                            Most patients need 3-5 sessions of treatment for optimum results.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>7. How much does it cost to remove stretch marks?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Cost varies depending on the treatment type and the number of sessions required. Please book
+                            a consultation for a precise quote.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>8. Are stretch marks permanent?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Stretch marks are a scar on the skin and become permanent if not treated. Dermatological
+                            treatment can make them less visible and also alleviate the itching.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-layout">
+            <div class="footer-col">
+                <a href="#" class="logo">pelle</a>
+                <p>Pelle brings the latest advancements in the world of skin and hair care for men and women to look
+                    their best.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-phone"></i> +91 8498979797</p>
+                <p><i class="fa-solid fa-envelope"></i> cm@pelleclinics.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Office: 1st Floor, Stone Ridge Center, Hyderabad, Telangana
+                    500084</p>
+            </div>
+            <div class="footer-col">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.458999996538!2d78.38902507590812!3d17.43772830155797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93b9e4363291%3A0x8a7a931427183679!2sGoogle%20Office%20Hyderabad!5e0!3m2!1sen!2sin!4v1727652758253!5m2!1sen!2sin"
+                    width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="bottom-footer">
+            <div class="container">
+                <p>© Copyright 2024 Pelle Clinics. All Rights Reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT ---
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Navigation Dropdown Logic ---
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                const link = dropdown.querySelector('a');
+                link.addEventListener('click', function (e) {
+                    if (window.innerWidth <= 768) {
+                        const isOpen = dropdown.classList.contains('active');
+                        closeAllDropdowns();
+                        if (!isOpen) {
+                            dropdown.classList.toggle('active');
+                        }
+                        if (dropdown.querySelector('.dropdown-menu')) {
+                            e.preventDefault();
+                        }
+                    }
+                });
+            });
+            function closeAllDropdowns() {
+                dropdowns.forEach(d => d.classList.remove('active'));
+            }
+            window.addEventListener('click', function (e) {
+                if (!e.target.closest('.dropdown')) {
+                    closeAllDropdowns();
+                }
+            });
+
+            // --- FAQ Accordion Logic ---
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('active');
+
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+
+                    // If the clicked item was not already open, open it
+                    if (!isOpen) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

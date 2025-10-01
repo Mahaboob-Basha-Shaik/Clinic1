@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - PELLE Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary-purple: #7943a8;
+            --dark-purple: #6c3b7e;
+            --light-purple: #f1e6f7;
+            --text-dark: #333;
+            --text-light: #555;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background: #f9f9f9;
+            color: var(--text-dark);
+            padding-top: 135px;
+            /* Space for fixed header */
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: var(--primary-purple);
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER STYLES --- */
+        .top-bar-fixed {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background-color: var(--primary-purple);
+        }
+
+        .top-row {
+            padding: 10px 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 25px;
+            color: var(--text-white);
+            flex-grow: 1;
+            justify-content: center;
+            margin: 0 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-white);
+            text-decoration: none;
+        }
+
+        .info-item .icon {
+            font-size: 24px;
+        }
+
+        .info-item .details p {
+            margin: 0;
+            padding: 0;
+            font-size: 13px;
+            text-align: left;
+            color: var(--text-white);
+            line-height: 1.4;
+        }
+
+        .info-item .details p:first-child {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .appointment-btn {
+            background-color: var(--light-purple);
+            color: var(--primary-purple);
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: background-color 0.3s;
+        }
+
+        .appointment-btn:hover {
+            background-color: var(--text-white);
+        }
+
+        .hamburger-menu {
+            display: none;
+        }
+
+        .main-nav {
+            background-color: var(--dark-purple);
+            padding: 5px 0;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+        }
+
+        .main-nav ul li {
+            position: relative;
+        }
+
+        .main-nav ul li a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 5px;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active {
+            color: var(--light-purple);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            min-width: 240px;
+            z-index: 1001;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu li a {
+            color: var(--text-dark);
+            padding: 12px 20px;
+            font-size: 15px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: var(--light-purple);
+            color: var(--primary-purple);
+        }
+
+        /* --- CONTACT PAGE STYLES --- */
+        .banner {
+            background: url('https://rbcworldwide.com/wp-content/uploads/2020/11/Pelle-reception-Branding-1024x460.jpg') no-repeat center center/cover;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-white);
+            text-align: center;
+            position: relative;
+        }
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner h1 {
+            font-size: 42px;
+            margin: 0;
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .contact-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+            align-items: flex-start;
+        }
+
+        .contact-form-wrap {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-form-wrap h3,
+        .contact-details-wrap h3 {
+            margin-top: 0;
+            font-size: 24px;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 8px rgba(138, 79, 158, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-purple);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+
+        .contact-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+            margin-bottom: 30px;
+        }
+
+        .contact-box h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-purple);
+            padding-bottom: 10px;
+        }
+
+        .contact-box p {
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .contact-box p i {
+            color: var(--primary-purple);
+            font-size: 20px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 275px;
+            border: 0;
+        }
+
+        /* --- FOOTER STYLES --- */
+        .main-footer {
+            background-color: #f9f6fc;
+            /* A very light purple background */
+            padding-top: 60px;
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            /* Allows columns to wrap on smaller screens */
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            /* Allows columns to grow and shrink evenly */
+            min-width: 280px;
+            /* Ensures columns don't get too crushed before wrapping */
+        }
+
+        /* Column 1: About */
+        .about-col .footer-logo {
+            width: 140px;
+            margin-bottom: 20px;
+        }
+
+        .about-col p {
+            text-align: left;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-btn {
+            display: inline-block;
+            background-color: var(--primary-purple);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color .3s;
+        }
+
+        .footer-btn:hover {
+            background-color: var(--dark-purple);
+        }
+
+        /* Column 2: Contact Details */
+        .contact-col h3 {
+            color: var(--text-dark);
+            font-size: 24px;
+            margin: 0 0 20px 0;
+        }
+
+        .contact-col p {
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .contact-col p i {
+            color: var(--primary-purple);
+            font-size: 16px;
+            margin-top: 6px;
+        }
+
+        /* Column 3: Map */
+        .map-col iframe {
+            border-radius: 8px;
+            width: 100%;
+            height: 220px;
+            border: 0;
+        }
+
+        /* --- COPYRIGHT BAR --- */
+        .copyright-bar {
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #fff;
+
+            /* Flexbox for alignment */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            /* Allows wrapping on small screens */
+            gap: 15px;
+        }
+
+        .copyright-bar p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+            flex-grow: 1;
+            /* Allows text to take up available space */
+        }
+
+        .social-icons {
+            flex-shrink: 0;
+            /* Prevents icons from shrinking */
+        }
+
+        .social-icons a {
+            color: #333;
+            font-size: 18px;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-purple);
+        }
+
+        /* --- RESPONSIVE STYLES FOR FOOTER --- */
+        @media (max-width: 768px) {
+            .footer-container {
+                text-align: center;
+                /* Center-align all text in columns */
+            }
+
+            .about-col .footer-logo {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .about-col p,
+            .contact-col p {
+                text-align: center;
+                justify-content: center;
+                /* Center items like icons and text */
+            }
+
+            .copyright-bar {
+                flex-direction: column;
+                /* Stack copyright text and icons vertically */
+                justify-content: center;
+            }
+        }
+
+        .social-icons a {
+            color: #333;
+            font-size: 18px;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-purple);
+        }
+
+        .sticky-appointment-btn {
+            position: fixed;
+            right: -68px;
+            top: 50%;
+            transform: translateY(-50%) rotate(270deg);
+            transform-origin: bottom right;
+            background-color: var(--primary-purple);
+            color: #fff;
+            padding: 12px 25px;
+            font-size: 16px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 1000;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            transition: right 0.4s ease;
+        }
+
+        .sticky-appointment-btn:hover {
+            right: -20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top-bar-fixed">
+        <div class="top-row">
+            <div class="header-container">
+                <div class="logo">
+                    <a href="index.html"><img src="pelle-logo.png" alt="Pelle Logo"></a>
+                </div>
+                <div class="contact-info">
+                    <div class="info-item"><span class="icon"><i class="fas fa-clock"></i></span>
+                        <div class="details">
+                            <p>Opening Timing</p>
+                            <p>Mon-Sun: 11AM-7PM</p>
+                        </div>
+                    </div>
+                    <a href="#" class="info-item"><span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+                        <div class="details">
+                            <p>Location</p>
+                            <p>Sai Nagar Sri Venkateshwara Nagar</p>
+                        </div>
+                    </a>
+                    <a href="tel:+918498979797" class="info-item"><span class="icon"><i
+                                class="fas fa-phone-alt"></i></span>
+                        <div class="details">
+                            <p>Phone</p>
+                            <p>+91 9494435132</p>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/91 9494435132" target="_blank" class="info-item"><span class="icon"><i
+                                class="fab fa-whatsapp"></i></span>
+                        <div class="details">
+                            <p>Whatsapp</p>
+                            <p>+91 8498979797</p>
+                        </div>
+                    </a>
+                </div>
+                <a href="contact.html" class="appointment-btn">Book An Appointment</a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="banner">
+        <div class="banner-content">
+            <h1>Contact Us</h1>
+            <p>We're Here to Help. Reach Out to Us Today!</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="contact-main">
+            <div class="contact-details-wrap">
+                <div class="contact-box">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-phone-alt"></i> +91 9494435132</p>
+                    <p><i class="fas fa-envelope"></i> cm@pelleclinics.com</p>
+                    <p><i class="fas fa-globe"></i> www.pelleclinics.com</p>
+                </div>
+                <div class="contact-box">
+                    <h3>Opening Hours</h3>
+                    <p><i class="fas fa-clock"></i> Mon - Sun: 11:00 AM - 7:00 PM</p>
+                </div>
+                <div class="contact-box">
+                    <h3>Visit Our Clinic</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Office: Sai Nagar Sri Venkateshwara Nagar Kallur,
+                        81/5-s-12-3,
+                        518002 Kurnool AP, India</p>
+                </div>
+            </div>
+            <div class="contact-form-wrap">
+                <h3>Send a Message</h3>
+                <form action="#" method="post" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Enter Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">SEND NOW</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col about-col">
+                <img src="pelle-logo.png" alt="Pelle Logo" class="footer-logo">
+                <p>PELLE brings the latest advancements in the world of skin and hair care for men and women to look
+                    their best.</p>
+                <a href="contact.html" class="footer-btn">Book An Appointment <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="footer-col contact-col">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone-alt"></i> Phone: +91 9494435132</p>
+                <p><i class="fas fa-envelope"></i> Email: cm@pelleclinics.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Office: Sai Nagar Sri Venkateshwara Nagar Kallur, 81/5-s-12-3,
+                    518002 Kurnool AP, India</p>
+            </div>
+            <div class="footer-col map-col">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3838.7188188151593!2d78.03157927588075!3d15.81958448482434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb5dc4444555555%3A0x1c3a6543b591b5c!2sRednom%20Innovations%20Private%20Limited!5e0!3m2!1sen!2sin!4v1727084534832!5m2!1sen!2sin"
+                    width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" width="100%" height="200" style="border:0;"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            <p>Copyright © 2025 Pelle Clinics. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="contact.html" class="sticky-appointment-btn">Book Appointment</a>
+</body>
+
+</html>

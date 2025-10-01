@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelle Skin & Hair Clinics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #8A4F80;
+            --secondary-color: #F7F5F9;
+            /* Lightened background */
+            --dark-color: #333;
+            --light-color: #fff;
+            --text-color: #555;
+            --border-color: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 8px 0;
+            font-size: 0.9em;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info span {
+            margin-right: 20px;
+        }
+
+        .contact-info i {
+            margin-right: 5px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            text-transform: lowercase;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            position: relative;
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links .fa-chevron-down {
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--light-color);
+            list-style: none;
+            padding: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* For JS functionality on touch devices */
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 60vh;
+            background: url('aboutbanner.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--dark-color);
+            padding-left: 10%;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 25px;
+            font-size: 1.1em;
+        }
+
+        .btn-secondary:hover {
+            background-color: #6c3f64;
+            transform: translateY(-2px);
+        }
+
+        /* --- Main Content --- */
+        .content-section {
+            padding: 60px 20px;
+        }
+
+        .content-section h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .content-section h3 {
+            font-size: 1.5em;
+            color: var(--dark-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-section p {
+            margin-bottom: 20px;
+        }
+
+        .benefits-layout {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .benefits-image,
+        .benefits-list {
+            flex: 1;
+        }
+
+        .benefits-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .benefits-list .fa-check {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        /* --- NEW: Beautiful Form Section --- */
+        .form-section {
+            background-color: var(--secondary-color);
+            padding: 80px 20px;
+        }
+
+        .appointment-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light-color);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .appointment-card h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .appointment-card p {
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #666;
+        }
+
+        .appointment-card form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            text-align: left;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9em;
+            color: var(--dark-color);
+        }
+
+        .appointment-card form input,
+        .appointment-card form select,
+        .appointment-card form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background-color: #fdfdfd;
+        }
+
+        .appointment-card form input:focus,
+        .appointment-card form select:focus,
+        .appointment-card form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(138, 79, 128, 0.2);
+        }
+
+        .appointment-card form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-form {
+            grid-column: 1 / -1;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(45deg, #a8649f, #8A4F80);
+            color: var(--light-color);
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(138, 79, 128, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-form:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(138, 79, 128, 0.4);
+        }
+
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-color);
+            color: #ccc;
+            padding-top: 60px;
+        }
+
+        .footer-layout {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+        }
+
+        .footer-col h4 {
+            color: var(--light-color);
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .footer-col p {
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .footer-col .logo {
+            color: var(--light-color);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-col i {
+            margin-right: 10px;
+        }
+
+        .bottom-footer {
+            background-color: #8d4a8d;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        .bottom-footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icons a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 1.2em;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fa-regular fa-clock"></i> Mon-Sun: 11:00AM - 7:00PM</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Hi-Tech City</span>
+                    <span><i class="fa-solid fa-phone"></i> +91 8498979797</span>
+                    <span><i class="fa-brands fa-whatsapp"></i> +91 8498979797</span>
+                </div>
+                <a href="#appointment-form" class="btn btn-primary">Book An Appointment</a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <a href="#" class="logo">pelle</a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Love Your Skin. <br>We DO.</h1>
+                <a href="#appointment-form" class="btn btn-secondary">Book An Appointment <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <section class="content-section container">
+            <h2>Skin Tag/Wart/Mole Removal</h2>
+
+            <h3>What are Skin Tags?</h3>
+            <p>Skin Tags are basically skin lesions that appear on the outer surface of the skin. They are small brown
+                or flesh-coloured growths that hang from the surface of your skin. They are seen usually in middle age
+                people (men and women), obese people and adults having Type-2 diabetes. Although skin tags are harmless
+                and don’t cause any discomfort to your health, they are unattractive on the skin.</p>
+
+            <h3>What are Warts?</h3>
+            <p>Warts are usually triggered by a contagious viral infection and have varied presentation on the skin. In
+                medical terms, it is known as papillomas and can emerge anywhere on the skin. Although they are
+                painless, it is best to remove them as soon as they appear on the skin. Being a viral infection, warts
+                are usually contagious and can spread to other parts of the body.</p>
+
+            <div class="treatment-info">
+                <h3>Hyfrecator for Skin Tag/Mole/Wart Removal Treatment</h3>
+                <p>Hyfrecator is the most preferred treatment for removal of pesky warts, skin tags and moles/blemishes
+                    that appear on your armpits, neck, shoulders, chest or around the eyes. This is the best treatment
+                    to effortlessly remove such unwanted blemishes on skin with little or no downtime.</p>
+            </div>
+
+            <div class="benefits-layout">
+                <div class="benefits-image">
+                    <img src="Pigmentation-Treatment-1.png.webp" alt="Skin tags on neck">
+                </div>
+                <div class="benefits-list">
+                    <h3>Benefits of Hyfrecator:</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Safe form of electrosurgery to destroy tissue skin lesions
+                        </li>
+                        <li><i class="fa-solid fa-check"></i> Controlled heat so that underlying healthy tissues remain
+                            protected</li>
+                        <li><i class="fa-solid fa-check"></i> Minimal discomfort experienced during treatment</li>
+                        <li><i class="fa-solid fa-check"></i> No scarring or pigmentation on treated skin</li>
+                        <li><i class="fa-solid fa-check"></i> Post-treatment healing time is less</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="appointment-form" class="form-section">
+            <div class="appointment-card">
+                <h2>Book Your Appointment Today</h2>
+                <p>One of our experts will get back to you soon and answer any questions you may have.</p>
+                <form action="#">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+91 000-000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Select Service</label>
+                        <select id="service">
+                            <option>Wart/Skin Tag Removal</option>
+                            <option>Acne Treatment</option>
+                            <option>Hair Transplantation</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Include any details here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-form">Make Appointment <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-layout">
+            <div class="footer-col">
+                <a href="#" class="logo">pelle</a>
+                <p>Pelle brings the latest advancements in the world of skin and hair care for men and women to look
+                    their best.</p>
+                <a href="#appointment-form" class="btn btn-secondary">Book An Appointment <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-phone"></i> +91 8498979797</p>
+                <p><i class="fa-solid fa-envelope"></i> cm@pelleclinics.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Office: 1st Floor, Stone Ridge Center Sy no. 12/P & 13/P,
+                    opp. Google Office Kondapur, Hyderabad, Telangana 500084</p>
+            </div>
+            <div class="footer-col">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.458999996538!2d78.38902507590812!3d17.43772830155797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93b9e4363291%3A0x8a7a931427183679!2sGoogle%20Office%20Hyderabad!5e0!3m2!1sen!2sin!4v1727652758253!5m2!1sen!2sin"
+                    width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="bottom-footer">
+            <div class="container">
+                <p>© Copyright 2024 Pelle Clinics. All Rights Reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT ---
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdowns = document.querySelectorAll('.dropdown');
+
+            dropdowns.forEach(dropdown => {
+                const link = dropdown.querySelector('a');
+                link.addEventListener('click', function (e) {
+                    // This logic is mainly for touch devices
+                    if (window.innerWidth <= 768) {
+                        const isOpen = dropdown.classList.contains('active');
+                        closeAllDropdowns();
+                        if (!isOpen) {
+                            dropdown.classList.toggle('active');
+                        }
+                        if (dropdown.querySelector('.dropdown-menu')) {
+                            e.preventDefault();
+                        }
+                    }
+                });
+            });
+
+            function closeAllDropdowns() {
+                dropdowns.forEach(d => d.classList.remove('active'));
+            }
+
+            window.addEventListener('click', function (e) {
+                if (!e.target.closest('.dropdown')) {
+                    closeAllDropdowns();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

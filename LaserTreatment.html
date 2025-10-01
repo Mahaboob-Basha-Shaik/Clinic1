@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laser Hair Removal - Pelle Skin & Hair Clinics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* General Styling */
+        :root {
+            --dark-purple: #5e3a73;
+            --main-purple: #8A4F9E;
+            --light-purple: #f5f1f7;
+            --text-dark: #333;
+            --text-light: #fff;
+            --text-secondary: #555;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Header */
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top-bar {
+            background-color: var(--main-purple);
+            color: var(--text-light);
+            padding: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .header-top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-top-bar-left,
+        .header-top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-top-bar-button {
+            background-color: var(--light-purple);
+            color: var(--dark-purple);
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .header-top-bar-button:hover {
+            background-color: #fff;
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            background-color: #fff;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--main-purple);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 0;
+            height: 500px;
+            background: url('LaserBanner.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content .promo-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--light-purple);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        /* Two Column Layout */
+        .two-column-layout {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .two-column-layout>div {
+            flex: 1;
+        }
+
+        .two-column-layout img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .two-column-layout p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .benefits-list i {
+            color: var(--main-purple);
+            margin-top: 5px;
+        }
+
+        /* Appointment Form Section */
+        .appointment-section {
+            background-color: var(--light-purple);
+        }
+
+        .appointment-form {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background-color: var(--main-purple);
+            color: var(--text-light);
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            grid-column: 1 / -1;
+            justify-self: center;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--dark-purple);
+        }
+
+        /* FAQ Section */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            background-color: var(--light-purple);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 15px;
+        }
+
+        .faq-answer p {
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: #8A4F9E;
+            color: #f0f0f0;
+            /* Change: Made default text a light gray for readability */
+            padding-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            /* Change: Lighter border for contrast */
+        }
+
+        .footer h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col .logo {
+            margin-bottom: 15px;
+        }
+
+        .footer-col .logo img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+            /* Adjusted gap for better spacing */
+            align-items: flex-start;
+        }
+
+        .footer-col i {
+            color: #fff;
+            /* Fix: Made icons white to be visible */
+            margin-top: 5px;
+        }
+
+        .footer-col a {
+            color: #f0f0f0;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            padding: 20px 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            /* Softer white for copyright text */
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: #8A4F9E;
+            color: #f0f0f0;
+            /* Default light text color */
+            padding-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- FIX FOR LOGO --- */
+        .footer-col .logo img {
+            height: 50px;
+            /* FIX: Explicitly sets the logo size */
+            filter: brightness(0) invert(1);
+            /* This makes your dark logo appear white */
+        }
+
+        .footer h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .footer-col i {
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        /* --- FIX FOR COPYRIGHT --- */
+        .footer-bottom {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #fff;
+            /* FIX: Directly targets the copyright text and makes it white */
+            margin: 0;
+        }
+
+        @media (max-width: 992px) {
+
+            .header-top-bar,
+            .nav-links {
+                display: none;
+            }
+
+            .main-nav .container {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .two-column-layout {
+                flex-direction: column;
+            }
+
+            .two-column-layout.reverse {
+                flex-direction: column-reverse;
+            }
+
+            .appointment-form {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-top-bar">
+            <div class="container">
+                <div class="header-top-bar-left">
+                    <div class="header-top-bar-item">
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Mon-Sun: 11:00AM - 7:00PM</span>
+                    </div>
+                    <div class="header-top-bar-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Sai Nagar Sri Venkateshwara Nagar</span>
+                    </div>
+                </div>
+                <div class="header-top-bar-right">
+                    <div class="header-top-bar-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 9494435132</span>
+                    </div>
+                    <div class="header-top-bar-item">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>+91 9494435132</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="pelle-logo.png" alt="Pelle Clinic Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="#appointment" class="header-top-bar-button">Book An Appointment</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero-content">
+                <div>
+                    <p class="promo-text">NON-INVASIVE LASER HAIR REMOVAL</p>
+                    <h1>FLAUNT SMOOTH <br> SILKY SKIN</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="intro-section">
+            <div class="container two-column-layout">
+                <div>
+                    <h3>Laser Treatment for Unwanted Hair</h3>
+                    <p>Unwanted hair on the body is not only an unseemly sight but also hampers the smooth texture of
+                        your skin. Plus, it prevents you from wearing the clothes you desire as well as acts as a damper
+                        on your confidence.</p>
+                    <p>Hair-free, smooth skin is something that every woman dreams of. But excessive hair on different
+                        parts of the body is annoying and one of the biggest nightmares when attending parties on short
+                        notice.</p>
+                    <p>Thankfully, <strong>PELLE Skin & Hair Clinics</strong> has all the permanent solutions for full
+                        body hair removal treatment in Hyderabad! We are one of the best Laser Hair removal clinics in
+                        Hyderabad. Book an appointment for a detailed consultation with our expert Dermatologist.</p>
+                </div>
+                <div>
+                    <img src="https://pelleclinics.com/assets/img/laser-hair.png" alt="Woman with smooth clear skin">
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits-section section-light-purple">
+            <div class="container two-column-layout reverse">
+                <div>
+                    <h3>BENEFITS</h3>
+                    <ul class="benefits-list">
+                        <li><i class="fa-solid fa-check"></i> Treats all kinds of hair color - from black to white</li>
+                        <li><i class="fa-solid fa-check"></i> Treats all skin types - from very fair to very dark</li>
+                        <li><i class="fa-solid fa-check"></i> Painless and shorter treatment sessions</li>
+                        <li><i class="fa-solid fa-check"></i> Instant cooling of skin for comfortable experience</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://pelleclinics.com/assets/img/laser-1.jpg" alt="Woman showing smooth legs">
+                </div>
+            </div>
+        </section>
+
+        <section class="technology-section">
+            <div class="container two-column-layout">
+                <div>
+                    <h3>Diode Laser with Triple Wavelength Technology</h3>
+                    <p>Laser hair removal has emerged as an effective, permanent treatment for this problem. And the
+                        next step forward in its evolution is the Diode Laser with Triple Wavelength Technology. In the
+                        hands of our experts, it delivers guaranteed precision, pain-free performance, and absolute
+                        safety, while working on all types of hair on all types of skin tones, to achieve the most
+                        extensive laser hair removal treatment.</p>
+                </div>
+                <div>
+                    <img src="https://pelleclinics.com/assets/img/laser-2.jpg" alt="Close up of clear skin">
+                </div>
+            </div>
+        </section>
+
+        <section class="appointment-section" id="appointment">
+            <div class="container">
+                <h2>Book Your Appointment Today</h2>
+                <form class="appointment-form">
+                    <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+                    <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+                    <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
+                    <div class="form-group">
+                        <select name="select_service" required>
+                            <option value="" disabled selected>Select Service</option>
+                            <option value="anti-aging-treatment">Anti-Aging Treatment</option>
+                            <option value="laser-hair-removal">Laser Treatment for Unwanted Hair</option>
+                            <option value="acne-scar-removal">Acne Treatment & Scar Removal</option>
+                            <option value="pigmentation-reduction">Pigmentation Reduction</option>
+                            <option value="skin-rejuvenation">Skin Rejuvenation</option>
+                            <option value="hair-loss-treatment">Hair Loss Treatment</option>
+                            <option value="hair-transplantation">Hair Transplantation</option>
+                            <option value="permanent-tattoo-removal">Permanent Tattoo Removal</option>
+                            <option value="stretch-mark-treatment">Stretch Mark Treatment</option>
+                            <option value="wart-skin-tag-removal">Wart/Skin Tag Removal</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width"><textarea placeholder="Message"></textarea></div>
+                    <button type="submit" class="submit-btn">Make Appointment <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <h2>FAQ's</h2>
+                <div class="faq-grid">
+                    <div class="faq-col">
+                        <div class="faq-item">
+                            <button class="faq-question">What is laser hair removal? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>It's a modern cosmetic procedure that uses a concentrated beam of light (laser) to
+                                    remove unwanted hair.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">What is the laser hair removal procedure? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>A handheld laser device is pressed against your skin. The light from the laser passes
+                                    through the skin to the hair follicle, where it is absorbed, damaging the follicle
+                                    and inhibiting future hair growth.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Is laser hair removal safe? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Yes, when performed by a qualified and trained professional, it is a very safe and
+                                    effective procedure.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">How should I prepare for laser hair removal? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>You should avoid sun exposure, waxing, and plucking for about six weeks before
+                                    treatment. Shaving the area a day before the procedure is recommended.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-col">
+                        <div class="faq-item">
+                            <button class="faq-question">Can laser remove hair permanently? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>It offers permanent hair *reduction*. Most people experience a significant reduction
+                                    in hair growth that is long-lasting. Occasional maintenance sessions might be
+                                    needed.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Is it safe to remove facial hair by laser? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Yes, laser hair removal is commonly and safely performed on the face, including the
+                                    upper lip, chin, and sideburns.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">What are the side effects of laser hair removal? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Temporary side effects can include mild redness, swelling, and discomfort, which
+                                    usually subside within a few hours.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">How many laser treatments does it take to see results? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Most patients require 6 to 8 sessions to achieve optimal results, with noticeable
+                                    reduction after just a few treatments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <img src="pelle-logo.png" alt="Pelle Clinic Logo">
+                    </a>
+                    <p>PELLE brings the latest advancements in the world of skin and hair care to ensure a flawless
+                        appearance.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> +91 9494435132</li>
+                        <li><i class="fa-regular fa-envelope"></i> cm@pelleclinics.com</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Office: Sai Nagar Sri Venkateshwara Nagar Kallur,
+                            81/5-s-12-3,
+                            518002 Kurnool AP, India</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>Copyright © 2024 Pelle Clinics. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // JavaScript for FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const questionButton = item.querySelector('.faq-question');
+            questionButton.addEventListener('click', () => {
+                const currentlyActive = document.querySelector('.faq-item.active');
+                if (currentlyActive && currentlyActive !== item) {
+                    currentlyActive.classList.remove('active');
+                }
+                item.classList.toggle('active');
+
+                // Animate the answer visibility
+                const answer = item.querySelector('.faq-answer');
+                if (item.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                } else {
+                    answer.style.maxHeight = 0;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

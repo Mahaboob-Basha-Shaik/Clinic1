@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-aging - Pelle Skin & Hair Clinics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* 1. Global Styles & Variables */
+        :root {
+            --dark-purple: #5e3a73;
+            --main-purple: #ae93b9;
+            --light-purple: #f5f1f7;
+            /* Lightened for better contrast */
+            --text-dark: #333;
+            --text-light: #ffffff;
+            --text-secondary: #555;
+            --border-color: #dcdcdc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* 2. Header & Navigation */
+        .main-header {
+            background-color: #fff;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-purple);
+            font-family: serif;
+            text-decoration: none;
+        }
+
+        .main-navigation {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-navigation .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--dark-purple);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--dark-purple);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .appointment-button {
+            background-color: var(--dark-purple);
+            color: var(--text-light);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .appointment-button:hover {
+            background-color: #492a5b;
+            transform: translateY(-2px);
+        }
+
+        .hamburger-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--dark-purple);
+            cursor: pointer;
+        }
+
+        /* 3. General Layout & Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-light-purple {
+            background-color: var(--light-purple);
+        }
+
+        .two-column-layout {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .two-column-layout>div {
+            flex: 1;
+        }
+
+        /* 4. Hero Section */
+        .hero-content p {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            padding: 12px 25px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .read-more-btn:hover {
+            background-color: var(--dark-purple);
+            color: var(--text-light);
+            border-color: var(--dark-purple);
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* 5. HIFU Section */
+        .hifu-section {
+            text-align: center;
+        }
+
+        .hifu-section p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+        }
+
+        /* 6. Services & Benefits Section */
+        .services-benefits-section ul {
+            list-style: none;
+        }
+
+        .services-benefits-section ul li {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .services-benefits-section ul li i {
+            color: var(--dark-purple);
+            font-size: 1.2rem;
+        }
+
+        /* 7. Treatments Section */
+        .treatment-block {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .treatment-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .treatment-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .treatment-image {
+            flex: 0 0 45%;
+        }
+
+        .treatment-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .treatment-content {
+            flex: 1;
+        }
+
+        .treatment-content p {
+            color: #444;
+        }
+
+        .treatment-content h3+p {
+            margin-top: 15px;
+            /* Spacing between heading and paragraph */
+        }
+
+        .treatment-content h3 {
+            margin-top: 30px;
+            /* Spacing for second heading */
+        }
+
+        .treatment-content h3:first-child {
+            margin-top: 0;
+        }
+
+
+        /* 8. Appointment Form Section */
+        .appointment-section {
+            text-align: center;
+        }
+
+        .appointment-section p {
+            margin-bottom: 40px;
+            color: var(--text-secondary);
+        }
+
+        .appointment-form {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: var(--dark-purple);
+            color: var(--text-light);
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            grid-column: 1 / -1;
+            width: fit-content;
+            margin: 20px auto 0;
+            min-width: 250px;
+        }
+
+        .submit-btn:hover {
+            background-color: #492a5b;
+        }
+
+        /* 9. FAQ Section */
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .faq-item {
+            margin-bottom: 10px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            padding: 15px 20px;
+            width: 100%;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+
+        .faq-question i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            border-radius: 0 0 5px 5px;
+            border: 1px solid var(--border-color);
+            border-top: none;
+        }
+
+        .faq-answer p {
+            padding: 20px;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* 10. Footer */
+        .footer {
+            background-color: var(--dark-purple);
+            color: #e0e0e0;
+            padding-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .footer-col .logo-text {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+        }
+
+        .footer-col .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .footer-bottom {
+            background-color: #4a275d;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom a {
+            color: #e0e0e0;
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons a {
+            margin-left: 18px;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--text-light);
+        }
+
+
+        /* 11. Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .main-navigation {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out;
+            }
+
+            .main-navigation.is-open {
+                max-height: 500px;
+            }
+
+            .main-navigation .nav-links {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 20px;
+            }
+
+            .hamburger-menu {
+                display: block;
+            }
+
+            .appointment-button {
+                display: none;
+            }
+
+            .two-column-layout {
+                flex-direction: column;
+            }
+
+            .hero-section .two-column-layout {
+                flex-direction: column-reverse;
+                /* Image on top */
+            }
+
+            .treatment-block,
+            .treatment-block.reverse {
+                flex-direction: column;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .appointment-form,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom .container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .social-icons a:first-child {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo-text">pelle</a>
+            <nav class="main-navigation" id="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="#appointment" class="appointment-button">Book An Appointment</a>
+                <button class="hamburger-menu" id="hamburger-toggle" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container two-column-layout">
+                <div class="hero-content">
+                    <h1>Anti-aging</h1>
+                    <p>Who doesn't want to look younger? But, aging is an inevitable consequence of the march of time.
+                        It is then that you start to notice fine lines around your eyes and mouth accompanied by
+                        dwindling glow with the best clinic for <strong>anti-aging treatment in hyderabad - Pelle Skin &
+                            Hair Clinics</strong>.</p>
+                    <p>However, these days most people complain of premature aging that is a result of high levels of
+                        stress in our lives and poor lifestyle choices. <strong>Treatment for wrinkles</strong> and
+                        other signs of aging is now available at some of the <strong>top
+                            anti-aging clinics in Hyderabad</strong>.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="antiaging.png" alt="Woman with healthy skin">
+                </div>
+            </div>
+        </section>
+
+        <section class="hifu-section section-light-purple">
+            <div class="container">
+                <h2>High Intensity Focused Ultrasound (HIFU)</h2>
+                <p>HIFU is a relatively new cosmetic treatment for skin tightening, which is widely considered a
+                    non-invasive and painless replacement for facelifts. The technique involves use of ultrasound energy
+                    targeting the layers of skin just below the surface, which causes the tissue to heat up rapidly and
+                    thereby stimulates production of collagen. This results in firmer, tighter, smoother and much
+                    younger looking skin.</p>
+            </div>
+        </section>
+
+        <section class="services-benefits-section">
+            <div class="container two-column-layout">
+                <div class="pelle-services">
+                    <h3>PELLE SERVICES</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> High Intensity Focused Ultrasound (HIFU)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Botox</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Filler</li>
+                        <li><i class="fa-solid fa-circle-check"></i> PRP (Vampire Facial)</li>
+                    </ul>
+                </div>
+                <div class="benefits">
+                    <h3>BENEFITS</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> Stimulates natural collagen production</li>
+                        <li><i class="fa-solid fa-circle-check"></i> No incisions, no scarring of skin</li>
+                        <li><i class="fa-solid fa-circle-check"></i> No recovery time</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Almost immediately noticeable results</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Once per year treatment</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="treatments-section section-light-purple">
+            <div class="container">
+                <div class="treatment-block">
+                    <div class="treatment-image">
+                        <img src="Box.jpg" alt="Before and after botox">
+                    </div>
+                    <div class="treatment-content">
+                        <h3>BOTOX</h3>
+                        <p>Made famous by celebrities, Botox is surprisingly affordable for anyone
+                            wanting to reduce facial wrinkles or lines caused by facial expressions.
+                            Botox injections work by temporarily blocking nerve signals and muscle contractions, which
+                            help smooth the appearance of wrinkles around the eyes and forehead.</p>
+                        <h3>DERMAL FILLERS</h3>
+                        <p>Dermal Filler treatment entails injecting the skin with a specially formulated solution,
+                            which helps plump up the skin and fill wrinkles, lines, and sunken areas,
+                            to restore a smoother, younger appearance and enhance & define your features.</p>
+                    </div>
+                </div>
+                <div class="treatment-block reverse">
+                    <div class="treatment-image">
+                        <img src="prp.jpg" alt="Woman smiling">
+                    </div>
+                    <div class="treatment-content">
+                        <h3>Therapy or Vampire Facial</h3>
+                        <p>Therapy, most commonly known as 'Vampire Facial', was made popular by Kim Kardashian.
+                            It has gained global popularity as one of the best skin lifting treatments
+                            without going under the knife. PRP is a great way to stimulate
+                            collagen production and improve the microcirculation to the skin. With the use of a local
+                            anesthetic, it is a painless procedure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="appointment-section" id="appointment">
+            <div class="container">
+                <h2>Book Your Appointment Today</h2>
+                <p>One of our experts will get back to you soon and answer any questions you may have.</p>
+                <form class="appointment-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="service">Select Service</label>
+                        <select name="select_service" required>
+                            <option value="" disabled selected>Select Service</option>
+                            <option value="anti-aging-treatment">Anti-Aging Treatment</option>
+                            <option value="laser-hair-removal">Laser Treatment for Unwanted Hair</option>
+                            <option value="acne-scar-removal">Acne Treatment & Scar Removal</option>
+                            <option value="pigmentation-reduction">Pigmentation Reduction</option>
+                            <option value="skin-rejuvenation">Skin Rejuvenation</option>
+                            <option value="hair-loss-treatment">Hair Loss Treatment</option>
+                            <option value="hair-transplantation">Hair Transplantation</option>
+                            <option value="permanent-tattoo-removal">Permanent Tattoo Removal</option>
+                            <option value="stretch-mark-treatment">Stretch Mark Treatment</option>
+                            <option value="wart-skin-tag-removal">Wart/Skin Tag Removal</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">Message (Optional)</label>
+                        <textarea id="message" placeholder="Any additional information..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Make Appointment <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <section class="faq-section section-light-purple">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-col">
+                        <div class="faq-item">
+                            <button class="faq-question">Are there any side effects of anti-aging treatment? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Side effects are typically minimal and temporary, such as redness or swelling. Your
+                                    dermatologist will discuss all potential risks with you before any procedure.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Which is the best clinic for anti-aging treatment in Hyderabad?
+                                <i class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Pelle Skin & Hair Clinic is one of the most advanced clinics for a wide
+                                    range of anti-aging treatments in Hyderabad, with experienced dermatologists and
+                                    state-of-the-art technology.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">How can I stop my face from aging? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>While you can't stop aging completely, you can slow its effects with sun protection,
+                                    a healthy diet, not smoking, and using effective anti-aging treatments and products.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-col">
+                        <div class="faq-item">
+                            <button class="faq-question">At what age does your face change most? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Most significant changes often begin to appear in the late 30s and 40s as collagen
+                                    and elastin production declines more rapidly.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Will drinking water make me look younger? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Staying hydrated is crucial for skin health and can make your skin look more plump
+                                    and vibrant, which contributes to a more youthful appearance.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">What vitamin makes you look younger? <i
+                                    class="fa-solid fa-plus"></i></button>
+                            <div class="faq-answer">
+                                <p>Vitamins C and E are powerful antioxidants that protect skin from damage, while
+                                    Vitamin A (retinoids) is known for its ability to reduce wrinkles and improve skin
+                                    texture.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo-text">pelle</a>
+                    <p>Pelle brings the latest advancements in the world of skin and hair care for men and women to look
+                        their best, combining medical expertise with the sensibilities of aestheticians.</p>
+                    <a href="#appointment" class="appointment-button">Book An Appointment</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-phone"></i> +91 9494435132</li>
+                        <li><i class="fa-regular fa-envelope"></i> cm@pelleclinics.com</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Office: Sai Nagar Sri Venkateshwara Nagar Kallur,
+                            81/5-s-12-3,
+                            518002 Kurnool AP, India</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Location</h4>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3838.7188188151593!2d78.03157927588075!3d15.81958448482434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb5dc4444555555%3A0x1c3a6543b591b5c!2sRednom%20Innovations%20Private%20Limited!5e0!3m2!1sen!2sin!4v1727084534832!5m2!1sen!2sin"
+                        width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" width="100%" height="200" style="border:0;"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="copyright">
+                    <span>Copyright © 2024 Pelle Clinics. All Rights Reserved.</span>
+                </div>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const hamburgerButton = document.getElementById('hamburger-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        hamburgerButton.addEventListener('click', () => {
+            mainNav.classList.toggle('is-open');
+            const icon = hamburgerButton.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // --- FAQ Accordion ---
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const questionButton = item.querySelector('.faq-question');
+            questionButton.addEventListener('click', () => {
+                const currentlyActive = document.querySelector('.faq-item.active');
+                if (currentlyActive && currentlyActive !== item) {
+                    currentlyActive.classList.remove('active');
+                }
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

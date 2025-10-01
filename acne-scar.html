@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acne & Scar Removal - Pelle Skin & Hair Clinics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* CSS Reset and General Styling */
+        :root {
+            --dark-purple: #5e3a73;
+            --main-purple: #ae93b9;
+            --light-purple: #f5f1f7;
+            --text-dark: #333;
+            --text-light: #fff;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            color: var(--dark-purple);
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-purple);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--main-purple);
+        }
+
+        .header-button {
+            background-color: var(--dark-purple);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .header-button:hover {
+            background-color: #492a5b;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 60px 0;
+            background-color: var(--light-purple);
+        }
+
+        .hero-layout {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 60px 0;
+        }
+
+        .treatment-block {
+            margin-bottom: 50px;
+        }
+
+        .treatment-block h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .treatment-block p {
+            color: #555;
+            margin-bottom: 15px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Appointment Section */
+        .appointment-section {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+
+        .appointment-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .appointment-section .subtitle {
+            text-align: center;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .appointment-form {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            background-color: var(--dark-purple);
+            color: var(--text-light);
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #492a5b;
+        }
+
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--light-purple);
+            padding: 60px 0;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: #fff;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: none;
+            border: none;
+            padding: 20px;
+            width: 100%;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .faq-answer p {
+            padding: 0 20px 20px;
+            color: #555;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            /* Adjust as needed */
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark-purple);
+            color: #e0e0e0;
+            padding-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #7a5f8b;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-layout {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-image {
+                order: -1;
+                /* Puts image on top */
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .header-button {
+                display: none;
+            }
+
+            .mobile-nav-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .appointment-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-container">
+                <a href="#" class="logo">PELLE</a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Skin Treatments</a></li>
+                        <li><a href="#">Hair Treatments</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                <a href="#appointment" class="header-button">Book Appointment</a>
+                <div class="mobile-nav-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-content">
+                        <h1>Acne Treatment & Scar Removal</h1>
+                        <p>Acne, commonly known as pimples, is a skin condition that occurs when hair follicles get
+                            clogged with oil and dead skin cells. While it's most common among teenagers, it can affect
+                            people of all ages. Effective treatment can not only clear up existing acne but also prevent
+                            future breakouts and reduce the chance of scarring.</p>
+                        <a href="#appointment" class="header-button">Get a Consultation</a>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://pelleclinics.com/assets/img/acne-scar.png"
+                            alt="A person with clear skin, representing acne treatment success">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="treatment-block">
+                    <h2>Our Approach to Acne & Scars</h2>
+                    <p>At Pelle Clinics, we understand that acne is more than just a skin condition; it affects your
+                        confidence. We offer a range of advanced, personalized treatments to effectively manage acne and
+                        reduce the appearance of scars, helping you achieve clear, healthy skin.</p>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3>Chemical Peels</h3>
+                            <p>A chemical solution is applied to the skin, which makes it "blister" and eventually peel
+                                off. The new skin is usually smoother and less wrinkled than the old skin. It's
+                                effective for mild acne scars and improving skin texture.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Microneedling</h3>
+                            <p>This procedure uses small needles to prick the skin, generating new collagen and skin
+                                tissue for smoother, firmer, more toned skin. It is especially effective for treating
+                                atrophic (depressed) acne scars.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Laser Resurfacing</h3>
+                            <p>Laser treatment focuses light on the outer layers of your skin to break up scar tissue.
+                                As the area heals, new, healthier skin cells grow, resulting in a significantly improved
+                                appearance of scars.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="appointment-section" id="appointment">
+            <div class="container">
+                <h2>Book Your Appointment</h2>
+                <p class="subtitle">Fill out the form below to schedule your consultation. One of our experts will get
+                    back to you soon to confirm your booking.</p>
+                <form class="appointment-form" action="#" method="post">
+                    <div class="form-group">
+                        <input type="text" name="full_name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email_address" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone_number" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select name="select_service" required>
+                            <option value="" disabled selected>Select Service</option>
+                            <option value="anti-aging-treatment">Anti-Aging Treatment</option>
+                            <option value="laser-hair-removal">Laser Treatment for Unwanted Hair</option>
+                            <option value="acne-scar-removal">Acne Treatment & Scar Removal</option>
+                            <option value="pigmentation-reduction">Pigmentation Reduction</option>
+                            <option value="skin-rejuvenation">Skin Rejuvenation</option>
+                            <option value="hair-loss-treatment">Hair Loss Treatment</option>
+                            <option value="hair-transplantation">Hair Transplantation</option>
+                            <option value="permanent-tattoo-removal">Permanent Tattoo Removal</option>
+                            <option value="stretch-mark-treatment">Stretch Mark Treatment</option>
+                            <option value="wart-skin-tag-removal">Wart/Skin Tag Removal</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <input type="datetime-local" name="appointment_date" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <textarea name="message" placeholder="Your Message (Optional)"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Make Appointment</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How long does it take to see results from acne treatment?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Results can vary depending on the severity of the acne and the type of treatment. Some
+                                patients see improvements in as little as a few weeks, while for others, it may take a
+                                couple of months to see significant changes.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Are acne scar treatments painful?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Most treatments involve minimal discomfort. For procedures like microneedling or laser
+                                therapy, a topical anesthetic cream is applied beforehand to ensure you are comfortable
+                                throughout the session.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can my acne scars be completely removed?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>While some scars can be significantly improved to the point of being nearly invisible,
+                                complete removal is not always possible. Our goal is to achieve the maximum possible
+                                improvement for your specific scar type.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How many sessions will I need for scar removal?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>The number of sessions required depends on the type and depth of your scars. Typically, a
+                                series of 3-5 treatments is recommended for optimal results, spaced several weeks apart.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Pelle Clinics</h4>
+                    <p>Pelle brings the latest advancements in skin and hair care. We combine medical expertise with the
+                        sensibilities of aestheticians to ensure a flawless appearance.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> +91 9494435132</li>
+                        <li><i class="fa-regular fa-envelope"></i> cm@pelleclinics.com</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Office: Sai Nagar Sri Venkateshwara Nagar Kallur,
+                            81/5-s-12-3,
+                            518002 Kurnool AP, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright &copy; 2024 Pelle Clinics. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for FAQ Accordion
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const button = item.querySelector('.faq-question');
+
+                button.addEventListener('click', () => {
+                    const isAlreadyActive = item.classList.contains('active');
+
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+
+                    if (!isAlreadyActive) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

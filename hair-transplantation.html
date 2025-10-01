@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelle Skin & Hair Clinic - Hair Transplantation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .playfair-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-section {
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .custom-purple {
+            background-color: #8A4F9E;
+            ;
+        }
+
+        .custom-light-purple {
+            background-color: #F3E8FF;
+        }
+
+        .custom-text-purple {
+            color: #8A4F9E;
+        }
+
+        /* Dropdown styles */
+        .dropdown .dropdown-menu {
+            display: none;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <!-- Top Bar -->
+        <div class="custom-purple text-white py-2 px-4 md:px-8">
+            <div class="container mx-auto flex flex-wrap justify-between items-center text-sm">
+                <div class="flex items-center space-x-4 mb-2 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-clock"></i>
+                        <span>Mon-Sun: 11:00AM - 7:00PM</span>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-2">
+                        <i class="fa fa-map-marker-alt"></i>
+                        <span>Hi-Tech City</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-phone"></i>
+                        <a href="tel:+918498979797" class="hover:underline">+91 8498979797</a>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/918498979797" class="hover:underline">+91 8498979797</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-bold custom-text-purple playfair-display">pelle</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-gray-600 hover:custom-text-purple">Home</a>
+                <a href="#" class="text-gray-600 hover:custom-text-purple">About</a>
+                <a href="#" class="text-gray-600 hover:custom-text-purple">Contact</a>
+            </div>
+            <a href="#appointment"
+                class="hidden md:inline-block bg-purple-600 text-white px-6 py-2 rounded-md hover:bg-purple-700 transition duration-300">Book
+                An Appointment</a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <i class="fas fa-bars fa-2x"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+            <a href="index.html" class="block py-2 text-gray-600 hover:custom-text-purple">Home</a>
+            <a href="about.html" class="block py-2 text-gray-600 hover:custom-text-purple">About</a>
+            <a href="contact.html" class="block py-2 text-gray-600 hover:custom-text-purple">Contact</a>
+            <a href="#appointment"
+                class="mt-2 w-full text-center block bg-purple-600 text-white px-6 py-2 rounded-md hover:bg-purple-700 transition duration-300">Book
+                An Appointment</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section relative text-white h-[60vh] flex items-center">
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+            <div class="container mx-auto px-4 md:px-8 z-10 relative flex justify-between items-center">
+                <div>
+                    <h1 class="text-5xl md:text-7xl font-bold playfair-display leading-tight">Hair<br>Transplantation
+                    </h1>
+                    <a href="#appointment"
+                        class="mt-8 inline-block bg-purple-600 text-white px-8 py-3 rounded-md text-lg hover:bg-purple-700 transition duration-300">Book
+                        An Appointment</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hair Transplantation Intro -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6 playfair-display">Hair Transplantation</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed"><strong class="font-semibold">NOW IS THE TIME TO
+                            RESTORE YOUR APPEARANCE</strong><br>Hair loss is a commonplace problem and is faced by men
+                        and women alike. However, sometimes, this problem becomes serious and troublesome when someone
+                        is facing tremendous hair fall and hair loss that is more than normal. It is not only
+                        traumatizing but plays havoc with the concerned person’s confidence. Excessive hair loss can
+                        affect your youthful appearance and if not treated at an early stage may become an irreversible
+                        damage to your appearance.</p>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Hair loss can be the result of heredity, hormonal
+                        changes, environmental factors, medical conditions or a normal part of aging. Anyone can lose
+                        hair on their head, but it’s more common in men. Shedding excessive hair and bald patches on the
+                        scalp is known as alopecia that can be effectively treated at <strong
+                            class="font-semibold">Pelle Skin and Hair Clinics.</strong></p>
+                    <p class="text-gray-600 leading-relaxed">If you are then suffering from excessive hair loss or
+                        alopecia, <strong class="font-semibold">Pelle Skin and Hair Clinics,</strong> thankfully, has
+                        all the solutions to restore the lost hair and eventually the lost confidence. It is a <strong
+                            class="font-semibold">top hair transplant clinic in Hyderabad.</strong></p>
+                </div>
+                <div>
+                    <img src="https://placehold.co/600x700/E9D5FF/3730A3?text=Hair+Restoration" alt="Man with hair loss"
+                        class="rounded-lg shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+        <!-- FUE Treatment Section -->
+        <section class="py-16 md:py-24 custom-purple text-white">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <div class="max-w-4xl mx-auto">
+                    <h3 class="text-4xl font-bold mb-6 playfair-display">FUE (Follicular Unit Extraction) Treatment for
+                        Hair Transplant</h3>
+                    <p class="leading-relaxed mb-4">FUE transplant also known as Follicular Unit Extraction is one of
+                        the safest, most patient-friendly and effective techniques for undergoing a hair transplant
+                        surgery to get natural results with the fastest recovery time. Virtually painless and with
+                        minimal scarring, surgeons can implement FUE to cherry-pick the best grafts from the scalp.</p>
+                    <p class="leading-relaxed mb-4">Follicular unit extraction (FUE) hair transplant technique is done
+                        by taking individual hair follicles out of your skin and implanting them elsewhere on your body.
+                        This will make the hair in the new area look thicker.</p>
+                    <p class="leading-relaxed">FUE hair transplant technique is minimally invasive with no stitches and
+                        minimal bleeding. This procedure ensures the graft quality as each graft is extracted by the
+                        surgeon himself.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services and Benefits -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://placehold.co/600x700/F3E8FF/3730A3?text=FUE+Procedure" alt="FUE Procedure"
+                        class="rounded-lg shadow-lg w-full h-auto">
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-4 playfair-display">PELLE SERVICES</h4>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start"><i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>FUE
+                                (Follicular Unit Extraction) Treatment</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-4 playfair-display">Benefits of FUE Hair
+                            transplant technique</h4>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start"><i
+                                    class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>Totally safe and effective
+                            </li>
+                            <li class="flex items-start"><i
+                                    class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>Practically no side-effects
+                                or allergies</li>
+                            <li class="flex items-start"><i
+                                    class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>Minimally invasive, minimal
+                                bleeding</li>
+                            <li class="flex items-start"><i
+                                    class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>Quick recovery with least
+                                postoperative discomfort</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-4 playfair-display">Who can opt for FUE
+                            Treatment?</h4>
+                        <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                            <li>Patients with androgenic alopecia who do not want linear scars.</li>
+                            <li>Patients who require limited number of grafts in cosmetic areas, for e.g.: eyebrow
+                                reconstruction, eyelash reconstruction, moustache reconstruction.</li>
+                            <li>To revise the pattern hair loss</li>
+                            <li>Patients who want to resume regular activity after procedure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Form -->
+        <section id="appointment" class="py-16 md:py-24 custom-light-purple">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-4xl font-bold text-gray-800 playfair-display">Book Your</h2>
+                    <h2 class="text-5xl font-bold text-purple-600 mb-4 playfair-display">Appointment Today</h2>
+                    <p class="text-gray-600 mb-10">One of our experts will get back to you soon and answer any questions
+                        you may have.</p>
+                </div>
+                <form class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Full Name"
+                            class="w-full p-3 border border-gray-300 rounded-md focus:ring-purple-500 focus:border-purple-500">
+                        <input type="email" placeholder="Email Address"
+                            class="w-full p-3 border border-gray-300 rounded-md focus:ring-purple-500 focus:border-purple-500">
+                        <input type="tel" placeholder="Phone Number"
+                            class="w-full p-3 border border-gray-300 rounded-md focus:ring-purple-500 focus:border-purple-500">
+                        <select
+                            class="w-full p-3 border border-gray-300 rounded-md focus:ring-purple-500 focus:border-purple-500 text-gray-500">
+                            <option value="">Select Service</option>
+                            <option>Anti-Aging Treatment</option>
+                            <option>Laser Treatment for Unwanted Hair</option>
+                            <option>Acne Treatment & Scar Removal</option>
+                            <option>Pigmentation Reduction</option>
+                            <option>Skin Rejuvenation</option>
+                            <option>Permanent Tattoo Removal</option>
+                            <option>Stretch Mark Treatment</option>
+                            <option>Wart/Skin tag Removal</option>
+                            <option>Hair Loss Treatment</option>
+                            <option>Hair Transplantation</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Message" rows="5"
+                        class="w-full mt-6 p-3 border border-gray-300 rounded-md focus:ring-purple-500 focus:border-purple-500"></textarea>
+                    <div class="text-center mt-8">
+                        <button type="submit"
+                            class="bg-purple-600 text-white px-10 py-3 rounded-md text-lg hover:bg-purple-700 transition duration-300 flex items-center justify-center mx-auto">
+                            Make Appointment <i class="fa fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 md:px-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-10 text-center playfair-display">FAQ's</h2>
+                <div class="max-w-3xl mx-auto space-y-4" id="faq-accordion">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item border-b border-gray-200 pb-4">
+                        <button
+                            class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold text-gray-700 focus:outline-none">
+                            <span>Are there any side effects of hair transplant?</span>
+                            <i class="fas fa-plus transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer mt-4 text-gray-600">
+                            <p>A hair transplant surgery procedure is normally safe when performed by a trained,
+                                experienced and board- certified surgeon. Although a few side effects like pain and
+                                swelling might be experienced after the surgery, it is common. Post-operative care and
+                                medicines prescribed by your doctor will help alleviate the pain.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item border-b border-gray-200 pb-4">
+                        <button
+                            class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold text-gray-700 focus:outline-none">
+                            <span>Are hair transplants safe?</span>
+                            <i class="fas fa-plus transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer mt-4 text-gray-600">
+                            <p>One of the most common side effects of hair transplants are bleeding, itching, scarring
+                                or swelling of the scalp. Since hair transplant is an invasive procedure, these side
+                                effects are unavoidable but they wear away with time.</p>
+                        </div>
+                    </div>
+                    <!-- Add other FAQ items here -->
+                    <div class="faq-item border-b border-gray-200 pb-4">
+                        <button
+                            class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold text-gray-700 focus:outline-none">
+                            <span>Is hair transplant painful?</span>
+                            <i class="fas fa-plus transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer mt-4 text-gray-600">
+                            <p>The procedure is generally considered minimally painful. Local anesthesia is used to numb
+                                the scalp, so you shouldn't feel pain during the transplant itself.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item border-b border-gray-200 pb-4">
+                        <button
+                            class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold text-gray-700 focus:outline-none">
+                            <span>What is the success rate of hair transplant?</span>
+                            <i class="fas fa-plus transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer mt-4 text-gray-600">
+                            <p>Hair transplant procedure definitely works more effectively than OTC products. The
+                                transplanted hair will take about 3-4 months to grow fully. However, like any other
+                                surgery, the success rate of hair transplant depends on many factors like the skill and
+                                experience of the surgeon, thickness of your donor’s hair, etc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="custom-purple text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <!-- About -->
+            <div>
+                <h3 class="text-3xl font-bold mb-4 playfair-display">pelle</h3>
+                <p class="text-purple-200 mb-6">PELLE brings the latest advancements in the world of skin and hair care
+                    for men and women to look their best... <a href="#" class="font-semibold hover:underline">Read
+                        more</a></p>
+                <a href="#appointment"
+                    class="bg-white text-purple-700 font-semibold px-6 py-3 rounded-md hover:bg-gray-200 transition duration-300 flex items-center justify-center w-max">
+                    Book An Appointment <i class="fa fa-arrow-right ml-3"></i>
+                </a>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h4 class="text-xl font-bold mb-4">Contact Us</h4>
+                <ul class="space-y-3 text-purple-200">
+                    <li class="flex items-center"><i class="fa fa-phone mr-3"></i><a href="tel:+918498979797"
+                            class="hover:underline">+91 8498979797</a></li>
+                    <li class="flex items-center"><i class="fa fa-envelope mr-3"></i><a
+                            href="mailto:cm@pelleclinics.com" class="hover:underline">cm@pelleclinics.com</a></li>
+                    <li class="flex items-start"><i class="fa fa-map-marker-alt mr-3 mt-1"></i><span>1st Floor, Stone
+                            Ridge Center Sy no. 12/P &13/P, opp. Google Office Kondapur, Hyderabad, Telangana
+                            500084</span></li>
+                </ul>
+            </div>
+            <!-- Quick Links (Placeholder) -->
+            <div>
+                <h4 class="text-xl font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-purple-200">
+                    <li><a href="#" class="hover:underline">Home</a></li>
+                    <li><a href="#" class="hover:underline">About Us</a></li>
+                    <li><a href="#" class="hover:underline">Skin Treatments</a></li>
+                    <li><a href="#" class="hover:underline">Hair Treatments</a></li>
+                    <li><a href="#" class="hover:underline">Blog</a></li>
+                </ul>
+            </div>
+            <!-- Map -->
+            <div>
+                <h4 class="text-xl font-bold mb-4">Our Location</h4>
+                <div class="w-full h-48 bg-gray-300 rounded-md overflow-hidden">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.191544621538!2d78.34215801487723!3d17.45053648804029!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93a1f4de4b4b%3A0x9f2913f0c3d6f1f!2sGoogle%20Kondapur%20Office!5e0!3m2!1sen!2sin!4v1678886050519!5m2!1sen!2sin"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+        <!-- Copyright and Social -->
+        <div
+            class="container mx-auto px-4 md:px-8 mt-12 pt-8 border-t border-purple-500 flex flex-col md:flex-row justify-between items-center text-center">
+            <p class="text-purple-200 mb-4 md:mb-0">&copy; 2024 Pelle Clinics. All Rights Reserved. | <a href="#"
+                    class="hover:underline">Privacy Policy</a> | <a href="#" class="hover:underline">Terms and
+                    Conditions</a></p>
+            <div class="flex space-x-4">
+                <a href="#" class="text-white hover:text-purple-300"><i class="fab fa-facebook-f fa-lg"></i></a>
+                <a href="#" class="text-white hover:text-purple-300"><i class="fab fa-twitter fa-lg"></i></a>
+                <a href="#" class="text-white hover:text-purple-300"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-white hover:text-purple-300"><i class="fab fa-linkedin-in fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        const faqAccordion = document.getElementById('faq-accordion');
+        if (faqAccordion) {
+            const faqItems = faqAccordion.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = question.querySelector('i');
+
+                question.addEventListener('click', () => {
+                    const isOpened = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+                    // Close all other answers
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.faq-answer').style.maxHeight = '0px';
+                            otherItem.querySelector('.faq-question i').classList.remove('fa-minus');
+                            otherItem.querySelector('.faq-question i').classList.add('fa-plus');
+                        }
+                    });
+
+                    // Toggle current answer
+                    if (isOpened) {
+                        answer.style.maxHeight = '0px';
+                        icon.classList.remove('fa-minus');
+                        icon.classList.add('fa-plus');
+                    } else {
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                        icon.classList.remove('fa-plus');
+                        icon.classList.add('fa-minus');
+                    }
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
